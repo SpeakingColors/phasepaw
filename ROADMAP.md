@@ -1,5 +1,7 @@
 # Roadmap
 
+Done in 0.1.1: Windows installer carries the plugin and is tested by installing it; glass colours of the cat head.
+
 Done in 0.1.0: live engine, window from the mockup, sidechain, works on the bass or the kick track, installers.
 
 Next:

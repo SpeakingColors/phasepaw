@@ -153,7 +153,7 @@ textarea{height:auto;width:100%;font:500 14px 'JetBrains Mono','DejaVu Sans Mono
 <path d="M-192 30 L-82 93 Q0 60 82 93 L192 30 L191 128 C120 205 -120 205 -191 128 Z" fill="url(#ch-shine)"/>
 <path d="M-210 0 L-81 74 Q0 40 81 74 L210 0 L208 185 C200 300 105 365 0 395 C-105 365 -200 300 -208 185 Z" fill="none" stroke="url(#ch-rim)" stroke-width="13" stroke-linejoin="round"/>
 <path d="M153 164 C105 153 50 193 33 243 C88 255 144 223 153 164 Z" fill="url(#ch-eye)"/><path d="M-153 164 C-105 153 -50 193 -33 243 C-88 255 -144 223 -153 164 Z" fill="url(#ch-eye)"/></g></svg>
-    <span class="name">Phase<b>Paw</b></span><span class="by">Studio 87</span><span class="mono" style="font-size:11px;color:var(--selbd)">v0.1.0</span>
+    <span class="name">Phase<b>Paw</b></span><span class="by">Studio 87</span><span class="mono" style="font-size:11px;color:var(--selbd)">v0.1.1</span>
     <span class="gap"></span>
     <button class="btn" id="pPrev" data-tip="Previous preset.">&#9664;</button>
     <select id="presetSel" data-tip="Presets. Factory presets are fixed; saving or renaming one makes your own copy."></select>
@@ -236,7 +236,7 @@ textarea{height:auto;width:100%;font:500 14px 'JetBrains Mono','DejaVu Sans Mono
 (function(){
 'use strict';
 /* ===== constants ===== */
-var N=8192, SR=22050, DF=SR/N, H=N/2, T=N/SR, VERSION='0.1.0';
+var N=8192, SR=22050, DF=SR/N, H=N/2, T=N/SR, VERSION='0.1.1';
 var DW=1120, DH=688;
 var $=function(s){return document.querySelector(s)};
 var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};

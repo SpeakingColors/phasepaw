@@ -6,7 +6,7 @@ See whether your kick and bass add up or cancel each other, and fix it with one 
 
 <p align="center"><img src="docs/screenshot.png" width="900" alt="PhasePaw window"><br><sub>The real plugin window.</sub></p>
 
-**[Download the latest release](https://github.com/SpeakingColors/phasepaw/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/PhasePaw-manual.pdf)
+**[Download the latest release](https://github.com/SpeakingColors/phasepaw/releases)** (measured, not yet tried in many DAWs). [Manual (PDF)](docs/PhasePaw-manual.pdf)
 
 ## What it does
 - Sits on the bass with the kick in the sidechain, or on the kick with the bass in the sidechain.
