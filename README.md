@@ -1,42 +1,29 @@
+<p align="center"><img src="packaging/icon/phasepaw-256.png" width="120" alt="PhasePaw logo"></p>
+
 # PhasePaw
 
-<p align="center"><a href="https://ko-fi.com/studio87"><img src="https://raw.githubusercontent.com/SpeakingColors/.github/main/assets/kofi-banner.svg" alt="Support Studio 87 on Ko-fi" width="440"></a></p>
+See whether your kick and bass add up or cancel each other, and fix it with one click. Free and open source for Linux, Windows and macOS (VST3 and standalone app) by Studio 87. No AI.
 
-See whether your kick and bass work together or fight each other, and fix it.
+<p align="center"><img src="docs/screenshot.png" width="900" alt="PhasePaw window"><br><sub>The real plugin window.</sub></p>
 
-![PhasePaw design mockup](docs/screenshot.png)
+**[Download the latest release](https://github.com/SpeakingColors/phasepaw/releases)** (test builds: measured, not yet tried in many DAWs). [Manual (PDF)](docs/PhasePaw-manual.pdf)
 
-*The picture shows the design mockup, not a compiled plugin window.*
+## What it does
+- Sits on the bass with the kick in the sidechain, or on the kick with the bass in the sidechain.
+- One verdict: in phase, careful or cancelling, with the change of the low end in dB and the best this kick and bass can reach.
+- Auto Align sets polarity, phase rotation and time shift in one click.
+- Shows kick, bass and their sum after every kick hit, a phase needle, and a bar for every third of an octave that you can drag.
+- Changes only phase and timing, never the level: the band is not an EQ.
+- Tells you the same fix at the source (synth start phase or a nudge in ms), and warns when the bass has no retrigger.
+- Mono and Low end buttons to check by ear.
 
-## Status
+## Install
+One zip for all systems. Linux: open the `linux` folder and double click `PhasePaw-Setup`. Windows: run the `.exe`. macOS: open the `.pkg`. Details, removing and the "unknown publisher" warning: `INSTALL.txt`. Works offline.
 
-Early build stage. The analysis and fixer core exists in C++ and passes an end to end test on synthetic kick and bass ([results](docs/prototype-results.md)). There is no plugin build to download yet. The interactive mockup is in `docs/mockups/` (open the HTML file in a browser). The plugin will be built to look and behave like that mockup.
+## Build
+`cmake -S . -B build -DCMAKE_BUILD_TYPE=Release && cmake --build build` (JUCE is fetched by CMake). `core/` holds the tested maths ([results](docs/prototype-results.md)), `live_test` checks that the live version does the same. Playable mockup: `docs/mockup/index.html`.
 
-## What it will do
+## Privacy and licence
+No telemetry, no network, no data collected. AGPL-3.0-or-later; the logo is not included, see LOGO.txt. Fonts: Barlow Condensed and JetBrains Mono (OFL).
 
-- Sits on the bass track; the kick comes in through the sidechain input.
-- Shows kick and bass on top of each other, plus their sum (what the low end sounds like in mono).
-- One verdict: in phase, careful, or cancelling, with the real line-up, the most this kick and bass can reach, and the level change of the low end in dB.
-- A phase needle: up means kick and bass add up, down means they cancel.
-- A view by frequency (third-octave bars); drag a bar to turn the phase of that band only.
-- Fixer for the bass: polarity flip, phase rotation (0 to 360 degrees), time shift (-10 to +10 ms), and Auto Align, which sets all three in one click.
-- The phase rotation only works inside the chosen band (default 20 to 200 Hz) and only turns the phase: the band never acts as an EQ or a filter. Polarity and time shift act on the whole bass, so it stays in one piece.
-- A "fix at the source" hint: the same correction as a synth start phase or a clip nudge in ms, so the fixer can stay off.
-- A warning when the bass phase jumps from hit to hit (free-running oscillators), with the advice to turn on retrigger.
-- Listen buttons: Mono (kick and bass folded to mono) and Low end (only the chosen band).
-- A sweet spot outline on both sliders: anywhere inside it the result stays in phase, so you can choose by ear.
-
-## Planned
-
-- VST3 for Linux first, then Windows and macOS.
-- Offline installers with a manual and an uninstaller.
-
-See [ROADMAP.md](ROADMAP.md).
-
-## Licence
-
-AGPL-3.0-or-later. See [LICENSE](LICENSE).
-
-## Support
-
-PhasePaw is free and open source, part of the Studio 87 plugin suite. If you like it: https://ko-fi.com/studio87
+This repository does not take issues or pull requests. You are welcome to fork it; forks are maintained by their owners. Support: https://ko-fi.com/studio87

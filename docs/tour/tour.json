@@ -1,0 +1,127 @@
+[
+  {
+    "n": 1,
+    "name": "Previous preset",
+    "tip": "Previous preset"
+  },
+  {
+    "n": 2,
+    "name": "Preset list",
+    "tip": "Click to open the preset list."
+  },
+  {
+    "n": 3,
+    "name": "Next preset",
+    "tip": "Next preset"
+  },
+  {
+    "n": 4,
+    "name": "Save",
+    "tip": "Save your settings as a preset. You choose whether to overwrite or save as new."
+  },
+  {
+    "n": 5,
+    "name": "Guide",
+    "tip": "Shows the controls and shortcuts."
+  },
+  {
+    "n": 6,
+    "name": "Settings",
+    "tip": "Info bubbles, colour scheme and drawing speed."
+  },
+  {
+    "n": 7,
+    "name": "About & Support",
+    "tip": "Version, licence, updates and support."
+  },
+  {
+    "n": 8,
+    "name": "Window size",
+    "tip": "Window size: 75, 100, 125, 150, 200 %. Drag the lower right corner for any size. Double click a wood side for 100 %."
+  },
+  {
+    "n": 9,
+    "name": "More",
+    "tip": "Rename, delete, export or import presets."
+  },
+  {
+    "n": 10,
+    "name": "Kick and bass",
+    "tip": "Top: kick (pink) and bass (mint) on top of each other after the last kick hit, only the low end inside the chosen band. Bottom: their sum, the low end you hear in mono. Pink shading: kick and bass push in opposite directions. Green shading: they add up. Drag sideways to shift this track in time, double click to reset."
+  },
+  {
+    "n": 11,
+    "name": "Phase needle",
+    "tip": "One needle for the chosen band, showing the real line-up from -1 to +1: up = they add up, down = they cancel. The dashed circle is the most this kick and bass can reach; a needle touching it at the top means nothing is left to gain. Phase rotation turns the needle. A short needle means the two drift against each other, so no single phase setting lines them up fully. The dashed needle shows where it was before the fixer."
+  },
+  {
+    "n": 12,
+    "name": "By frequency",
+    "tip": "One bar per third-octave: how well kick and bass line up there (up and green = good, down and pink = cancelling). Ring = before. Drag a bar up or down to turn the phase of just that band, double click a bar for its best setting. A dot under the label means that band is turned. Drag the dashed lines to choose the range where the phase rotation works and where the meters look."
+  },
+  {
+    "n": 13,
+    "name": "Mono",
+    "tip": "Mono: hear kick and bass folded to mono, the way a mono speaker or a club system plays them. Solo this track while it is on, and switch it off before you export. Lit and mint = on."
+  },
+  {
+    "n": 14,
+    "name": "Low end",
+    "tip": "Low end: hear kick and bass together, but only what is inside the chosen band. That is the part where they clash. Solo this track while it is on, and switch it off before you export. Best on a sub or good headphones. Lit and mint = on."
+  },
+  {
+    "n": 15,
+    "name": "Full band",
+    "tip": "Treat the whole track instead of only the low band. The meters then look at everything up to 2 kHz. Turning the phase of the whole bass keeps every frequency at the same level, but it changes the shape of the wave, so peaks can get higher. Most of the time the low band is the better choice."
+  },
+  {
+    "n": 16,
+    "name": "This track",
+    "tip": "Which track this plugin sits on. Bass: the kick comes in through the sidechain and the bass is moved. Kick: the bass comes in through the sidechain and the kick is moved."
+  },
+  {
+    "n": 17,
+    "name": "Reset",
+    "tip": "Put the fixer back to its start values. Key: R."
+  },
+  {
+    "n": 18,
+    "name": "Auto Align",
+    "tip": "Finds the best fix in one click: tries every time shift and phase rotation together, then flips the polarity instead when that needs less rotation. It clears any bands you turned by hand. The button turns mint and reads ALIGNED while its result is in place. Play the track for a few seconds first. Key: A."
+  },
+  {
+    "n": 19,
+    "name": "Per band fix",
+    "tip": "Per band fix, an experiment. OFF: one setting for the whole low end. ON: Auto Align also turns each frequency band to its own best phase. Measured: it raises the line-up number but adds no extra low end, changes the shape of the bass more, and delays the sound by about 360 ms (your DAW moves the other tracks to match)."
+  },
+  {
+    "n": 20,
+    "name": "Fixer on",
+    "tip": "Fixer on or off, to compare. Off passes the sound untouched, only later. Key: B."
+  },
+  {
+    "n": 21,
+    "name": "Flip polarity",
+    "tip": "Flip the polarity of the whole track. A flipped bass turns cancelling into adding, and the other way round. Key: P."
+  },
+  {
+    "n": 22,
+    "name": "Phase rotation",
+    "tip": "Turns the phase inside the chosen band, 0 to 360 degrees. It only turns the phase: no frequency gets louder or quieter. The track colour shows the result at every position: mint = in phase, yellow = careful, pink = cancelling. The arrow marks the best position, the white outline is the sweet spot. Shift for fine steps, double click to reset."
+  },
+  {
+    "n": 23,
+    "name": "Time shift",
+    "tip": "Moves the whole track earlier (left) or later (right) by up to 10 ms, in one piece. Same colours and sweet spot outline as the rotation. You can also drag in the Kick and bass view. Shift for fine steps, double click to reset."
+  },
+  {
+    "n": 24,
+    "name": "Best rotation",
+    "tip": "Jump to the best rotation for the current settings."
+  },
+  {
+    "n": 25,
+    "name": "Best time shift",
+    "tip": "Jump to the best time shift for the current settings."
+  }
+]
