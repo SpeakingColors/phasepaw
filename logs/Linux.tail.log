@@ -1,0 +1,400 @@
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:24:1059: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |     auto lane = [&](float y0, float lh, float fs, auto draw) { const float mid = y0 + lh / 2; auto Y = [=](float x) { return mid - x / (fs * 1.08f) * (lh / 2); }; const RF box(Lx, y0, pw, lh); { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(box, 8); g.reduceClipRegion(clip); g.setColour(L.dsp); g.fillRect(box); g.setGradientFill({ juce::Colours::white.withAlpha(.055f), 0, y0, juce::Colours::transparentWhite, 0, mid, false }); g.fillRect(box); g.setColour(hue::grid); for (float p : { 1.f, .25f, -.25f, -1.f }) g.fillRect(Lx, Y(p * fs), pw, 1.f); for (int ms = 50; ms < 350; ms += 50) g.fillRect(Lx + (float) ms / 350 * pw, y0, 1.f, lh); if (v.trace) draw(Y, y0, lh, mid); g.setColour(hue::dim.withAlpha(.45f)); g.fillRect(Lx, mid, pw, 1.f); if (hover >= Lx && hover <= Lx + pw) { g.setColour(L.tx.withAlpha(.4f)); g.fillRect(hover, y0, 1.f, lh); } } g.setColour(hue::line); g.drawRoundedRectangle(box.reduced(.5f), 8, 1); for (float p : { 1.f, .25f }) say(g, dB(p * fs) + (p == 1.f ? " dB" : ""), Lx - 5, Y(p * fs) + (p == 1.f ? 3.f : 0.f), mono, hue::dim, 1); };
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ~~^~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp: In instantiation of ‘TraceView::paint(juce::Graphics&)::<lambda(float, float, float, auto:86)> [with auto:86 = TraceView::paint(juce::Graphics&)::<lambda(auto:88, float, float, float)>]’:
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:26:9:   required from here
+   26 |     lane(4, h1, ref, [&](auto Y, float y0, float lh, float mid) { for (int i = 0; i < T; i += 2) { const float a = v.a[(size_t) i], b = v.b[(size_t) i]; if (std::abs(a) > .08f * ref && std::abs(b) > .08f * ref) { g.setColour(a * b < 0 ? hue::bad.withAlpha(.15f) : hue::good.withAlpha(.08f)); g.fillRect(X((float) i), y0, 2.f * pw / T + .3f, lh); } } const auto a = line(v.a, Y); fill(a, feed.still(), feed.onKick ? .2f : .32f, y0, lh, mid); glowLine(g, a, feed.still(), 1.6f, 6); if (changed) { juce::Path d; const float dash[] { 4, 4 }; juce::PathStrokeType(1.3f).createDashedStroke(d, line(v.b0, Y), dash, 2); g.setColour(feed.moving().withAlpha(.5f)); g.fillPath(d); } glowLine(g, line(v.b, Y), feed.moving(), 2.6f, 9); });
+      |     ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:24:1014: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |     auto lane = [&](float y0, float lh, float fs, auto draw) { const float mid = y0 + lh / 2; auto Y = [=](float x) { return mid - x / (fs * 1.08f) * (lh / 2); }; const RF box(Lx, y0, pw, lh); { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(box, 8); g.reduceClipRegion(clip); g.setColour(L.dsp); g.fillRect(box); g.setGradientFill({ juce::Colours::white.withAlpha(.055f), 0, y0, juce::Colours::transparentWhite, 0, mid, false }); g.fillRect(box); g.setColour(hue::grid); for (float p : { 1.f, .25f, -.25f, -1.f }) g.fillRect(Lx, Y(p * fs), pw, 1.f); for (int ms = 50; ms < 350; ms += 50) g.fillRect(Lx + (float) ms / 350 * pw, y0, 1.f, lh); if (v.trace) draw(Y, y0, lh, mid); g.setColour(hue::dim.withAlpha(.45f)); g.fillRect(Lx, mid, pw, 1.f); if (hover >= Lx && hover <= Lx + pw) { g.setColour(L.tx.withAlpha(.4f)); g.fillRect(hover, y0, 1.f, lh); } } g.setColour(hue::line); g.drawRoundedRectangle(box.reduced(.5f), 8, 1); for (float p : { 1.f, .25f }) say(g, dB(p * fs) + (p == 1.f ? " dB" : ""), Lx - 5, Y(p * fs) + (p == 1.f ? 3.f : 0.f), mono, hue::dim, 1); };
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~^~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:24:1059: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |     auto lane = [&](float y0, float lh, float fs, auto draw) { const float mid = y0 + lh / 2; auto Y = [=](float x) { return mid - x / (fs * 1.08f) * (lh / 2); }; const RF box(Lx, y0, pw, lh); { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(box, 8); g.reduceClipRegion(clip); g.setColour(L.dsp); g.fillRect(box); g.setGradientFill({ juce::Colours::white.withAlpha(.055f), 0, y0, juce::Colours::transparentWhite, 0, mid, false }); g.fillRect(box); g.setColour(hue::grid); for (float p : { 1.f, .25f, -.25f, -1.f }) g.fillRect(Lx, Y(p * fs), pw, 1.f); for (int ms = 50; ms < 350; ms += 50) g.fillRect(Lx + (float) ms / 350 * pw, y0, 1.f, lh); if (v.trace) draw(Y, y0, lh, mid); g.setColour(hue::dim.withAlpha(.45f)); g.fillRect(Lx, mid, pw, 1.f); if (hover >= Lx && hover <= Lx + pw) { g.setColour(L.tx.withAlpha(.4f)); g.fillRect(hover, y0, 1.f, lh); } } g.setColour(hue::line); g.drawRoundedRectangle(box.reduced(.5f), 8, 1); for (float p : { 1.f, .25f }) say(g, dB(p * fs) + (p == 1.f ? " dB" : ""), Lx - 5, Y(p * fs) + (p == 1.f ? 3.f : 0.f), mono, hue::dim, 1); };
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ~~^~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp: In instantiation of ‘TraceView::paint(juce::Graphics&)::<lambda(float, float, float, auto:86)> [with auto:86 = TraceView::paint(juce::Graphics&)::<lambda(auto:89, float, float, float)>]’:
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:27:105:   required from here
+   27 |     std::array<float, pp::View::T> s; for (size_t i = 0; i < s.size(); ++i) s[i] = v.a[i] + v.b[i]; lane(top2, h2, ref * 2, [&](auto Y, float y0, float lh, float mid) { const auto p = line(s, Y); fill(p, hue::sum, .16f, y0, lh, mid); glowLine(g, p, hue::sum, 2.4f, 8); });
+      |                                                                                                     ~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:24:1014: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |     auto lane = [&](float y0, float lh, float fs, auto draw) { const float mid = y0 + lh / 2; auto Y = [=](float x) { return mid - x / (fs * 1.08f) * (lh / 2); }; const RF box(Lx, y0, pw, lh); { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(box, 8); g.reduceClipRegion(clip); g.setColour(L.dsp); g.fillRect(box); g.setGradientFill({ juce::Colours::white.withAlpha(.055f), 0, y0, juce::Colours::transparentWhite, 0, mid, false }); g.fillRect(box); g.setColour(hue::grid); for (float p : { 1.f, .25f, -.25f, -1.f }) g.fillRect(Lx, Y(p * fs), pw, 1.f); for (int ms = 50; ms < 350; ms += 50) g.fillRect(Lx + (float) ms / 350 * pw, y0, 1.f, lh); if (v.trace) draw(Y, y0, lh, mid); g.setColour(hue::dim.withAlpha(.45f)); g.fillRect(Lx, mid, pw, 1.f); if (hover >= Lx && hover <= Lx + pw) { g.setColour(L.tx.withAlpha(.4f)); g.fillRect(hover, y0, 1.f, lh); } } g.setColour(hue::line); g.drawRoundedRectangle(box.reduced(.5f), 8, 1); for (float p : { 1.f, .25f }) say(g, dB(p * fs) + (p == 1.f ? " dB" : ""), Lx - 5, Y(p * fs) + (p == 1.f ? 3.f : 0.f), mono, hue::dim, 1); };
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~^~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:24:1059: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |     auto lane = [&](float y0, float lh, float fs, auto draw) { const float mid = y0 + lh / 2; auto Y = [=](float x) { return mid - x / (fs * 1.08f) * (lh / 2); }; const RF box(Lx, y0, pw, lh); { juce::Graphics::ScopedSaveState s(g); juce::Path clip; clip.addRoundedRectangle(box, 8); g.reduceClipRegion(clip); g.setColour(L.dsp); g.fillRect(box); g.setGradientFill({ juce::Colours::white.withAlpha(.055f), 0, y0, juce::Colours::transparentWhite, 0, mid, false }); g.fillRect(box); g.setColour(hue::grid); for (float p : { 1.f, .25f, -.25f, -1.f }) g.fillRect(Lx, Y(p * fs), pw, 1.f); for (int ms = 50; ms < 350; ms += 50) g.fillRect(Lx + (float) ms / 350 * pw, y0, 1.f, lh); if (v.trace) draw(Y, y0, lh, mid); g.setColour(hue::dim.withAlpha(.45f)); g.fillRect(Lx, mid, pw, 1.f); if (hover >= Lx && hover <= Lx + pw) { g.setColour(L.tx.withAlpha(.4f)); g.fillRect(hover, y0, 1.f, lh); } } g.setColour(hue::line); g.drawRoundedRectangle(box.reduced(.5f), 8, 1); for (float p : { 1.f, .25f }) say(g, dB(p * fs) + (p == 1.f ? " dB" : ""), Lx - 5, Y(p * fs) + (p == 1.f ? 3.f : 0.f), mono, hue::dim, 1); };
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ~~^~~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:94:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   94 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp: In member function ‘virtual void TraceView::paint(juce::Graphics&)’:
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:30:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   30 |     for (int ms = 0; ms <= 350; ms += 50) say(g, String(ms) + (ms == 350 ? " ms" : ""), juce::jlimit(Lx + 6, Lx + pw - 22, Lx + (float) ms / 350 * pw), H - 9, mono, hue::dim, 0); if (! v.trace) say(g, feed.keySeen ? "Waiting for a kick hit" : "Send the other track to this plugin's sidechain input", Lx + pw / 2, 4 + h1 / 2, kit::fSemi(18, 0), Colour(0xffE1CBF4), 0);
+      |     ^~~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:30:180: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   30 |     for (int ms = 0; ms <= 350; ms += 50) say(g, String(ms) + (ms == 350 ? " ms" : ""), juce::jlimit(Lx + 6, Lx + pw - 22, Lx + (float) ms / 350 * pw), H - 9, mono, hue::dim, 0); if (! v.trace) say(g, feed.keySeen ? "Waiting for a kick hit" : "Send the other track to this plugin's sidechain input", Lx + pw / 2, 4 + h1 / 2, kit::fSemi(18, 0), Colour(0xffE1CBF4), 0);
+      |                                                                                                                                                                                    ^~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp: In member function ‘virtual void BandView::mouseDrag(const juce::MouseEvent&)’:
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:61:5: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   61 |     if (held.isEmpty()) return; auto& a = par(held); if (edge) { const float f = (float) F(e.position.x); a.setValueNotifyingHost(a.convertTo0to1(edge == 1 ? juce::jlimit(20.f, juce::jmin(120.f, (float) feed.set.s.hi / 1.2f), f) : juce::jlimit(juce::jmax(60.f, (float) feed.set.s.lo * 1.2f), 500.f, f))); return; }
+      |     ^~
+/home/runner/work/phasepaw/phasepaw/src/Views.cpp:61:33: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   61 |     if (held.isEmpty()) return; auto& a = par(held); if (edge) { const float f = (float) F(e.position.x); a.setValueNotifyingHost(a.convertTo0to1(edge == 1 ? juce::jlimit(20.f, juce::jmin(120.f, (float) feed.set.s.hi / 1.2f), f) : juce::jlimit(juce::jmax(60.f, (float) feed.set.s.lo * 1.2f), 500.f, f))); return; }
+      |                                 ^~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:236:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:236:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:291:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  291 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:322:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:322:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:323:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:324:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:324:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:337:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:337:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/phasepaw/phasepaw/src/Processor.h:2:
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.h:11:182: note:   by ‘virtual void PhaseProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   11 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.h:11:88: note:   by ‘virtual void PhaseProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   11 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/src/Views.h:4,
+                 from /home/runner/work/phasepaw/phasepaw/src/Editor.h:2,
+                 from /home/runner/work/phasepaw/phasepaw/src/Processor.cpp:2:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp: In constructor ‘PhaseProcessor::PhaseProcessor()’:
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp:17:5: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   17 |     for (auto* q : getParameters()) if (auto* r = dynamic_cast<juce::RangedAudioParameter*>(q)) raw[r->paramID] = apvts.getRawParameterValue(r->paramID); rFull = raw["full"]; rLo = raw["lo"]; rHi = raw["hi"]; rLow = raw["low"]; rMono = raw["mono"]; setLatencySamples(pp::Mover::latencyFor(48000, false));
+      |     ^~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp:17:155: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   17 |     for (auto* q : getParameters()) if (auto* r = dynamic_cast<juce::RangedAudioParameter*>(q)) raw[r->paramID] = apvts.getRawParameterValue(r->paramID); rFull = raw["full"]; rLo = raw["lo"]; rHi = raw["hi"]; rLow = raw["low"]; rMono = raw["mono"]; setLatencySamples(pp::Mover::latencyFor(48000, false));
+      |                                                                                                                                                           ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp: In member function ‘void PhaseProcessor::put(const juce::String&, float)’:
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp:22:145: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   22 | void PhaseProcessor::put(const String& id, float v) { auto* q = apvts.getParameter(id); const float to = q->convertTo0to1(v); if (q->getValue() == to) return; q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); }
+      |                                                                                                                                   ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp: In member function ‘void PhaseProcessor::run(juce::AudioBuffer<float>&, bool)’:
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp:51:143: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 |     const float lo = rFull->load() > .5f ? 5.f : rLo->load(), hi = rFull->load() > .5f ? 18000.f : juce::jmax(rHi->load(), lo * 1.2f); if (lo != loNow) { highF.setCutoffFrequency(juce::jmax(5.f, lo > 20.5f ? lo : 5.f)); loNow = lo; } if (hi != hiNow) { lowF.setCutoffFrequency(juce::jmin(hi, (float) rate.load() * .45f)); hiNow = hi; } const float lowTo = rLow->load() > .5f && ! byp ? 1.f : 0.f, monTo = rMono->load() > .5f && ! byp ? 1.f : 0.f, bypTo = byp ? 1.f : 0.f, st = 1.f / (float) (rate.load() * .015); const int step = (int) keyMono.size(); float pk = 0; const bool cutLow = lo > 20.5f; auto high = [&](int c, float v) { const float h = highF.processSample(c, v); return cutLow ? h : v; };
+      |                                                                                                                                            ~~~^~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.cpp:51:242: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 |     const float lo = rFull->load() > .5f ? 5.f : rLo->load(), hi = rFull->load() > .5f ? 18000.f : juce::jmax(rHi->load(), lo * 1.2f); if (lo != loNow) { highF.setCutoffFrequency(juce::jmax(5.f, lo > 20.5f ? lo : 5.f)); loNow = lo; } if (hi != hiNow) { lowF.setCutoffFrequency(juce::jmin(hi, (float) rate.load() * .45f)); hiNow = hi; } const float lowTo = rLow->load() > .5f && ! byp ? 1.f : 0.f, monTo = rMono->load() > .5f && ! byp ? 1.f : 0.f, bypTo = byp ? 1.f : 0.f, st = 1.f / (float) (rate.load() * .015); const int step = (int) keyMono.size(); float pk = 0; const bool cutLow = lo > 20.5f; auto high = [&](int c, float v) { const float h = highF.processSample(c, v); return cutLow ? h : v; };
+      |                                                                                                                                                                                                                                               ~~~^~~~~~~~
+[ 43%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_extra/juce_gui_extra.cpp.o
+[ 45%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp.o
+[ 46%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_2.cpp.o
+In file included from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_core/system/juce_StandardHeader.h:108,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_core/juce_core.h:215,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_graphics/juce_graphics.h:67,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.h:68,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:55:
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_core/system/juce_PlatformDefs.h:292:38: note: ‘#pragma message: This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored’
+  292 |  #define JUCE_COMPILER_WARNING(msg)  _Pragma (JUCE_STRINGIFY (message (msg)))
+      |                                      ^~~~~~~
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics.cpp:61:2: note: in expansion of macro ‘JUCE_COMPILER_WARNING’
+   61 |  JUCE_COMPILER_WARNING ("This version of JUCE does not use the splash screen, the flag JUCE_DISPLAY_SPLASH_SCREEN is ignored")
+      |  ^~~~~~~~~~~~~~~~~~~~~
+[ 47%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_3.cpp.o
+[ 49%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_4.cpp.o
+[ 50%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_gui_basics/juce_gui_basics_5.cpp.o
+[ 52%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_graphics/juce_graphics.cpp.o
+[ 53%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Harfbuzz.cpp.o
+[ 54%] Building C object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_graphics/juce_graphics_Sheenbidi.c.o
+[ 56%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_events/juce_events.cpp.o
+[ 57%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_core/juce_core.cpp.o
+[ 58%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_core/juce_core_CompilationTime.cpp.o
+[ 60%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_data_structures/juce_data_structures.cpp.o
+[ 61%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.cpp.o
+[ 63%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_ara.cpp.o
+[ 64%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless_lv2_libs.cpp.o
+[ 65%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_basics/juce_audio_basics.cpp.o
+[ 67%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.cpp.o
+[ 68%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_formats/juce_audio_formats.cpp.o
+[ 69%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_audio_devices/juce_audio_devices.cpp.o
+[ 71%] Building CXX object CMakeFiles/PhasePaw.dir/_deps/juce-src/modules/juce_dsp/juce_dsp.cpp.o
+[ 72%] Linking CXX static library PhasePaw_artefacts/Release/libPhasePaw_SharedCode.a
+[ 72%] Built target PhasePaw
+[ 73%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+[ 75%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 78%] Building CXX object CMakeFiles/window_test.dir/tests/window_test.cpp.o
+[ 78%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX.cpp.o
+<command-line>: warning: ‘JUCE_STANDALONE_APPLICATION’ redefined
+<command-line>: note: this is the location of the previous definition
+[ 79%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_AAX_utils.cpp.o
+[ 80%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 82%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 83%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 84%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_ARA.cpp.o
+[ 86%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 87%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_LV2.cpp.o
+[ 89%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 90%] Building CXX object CMakeFiles/PhasePaw_VST3.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+[ 91%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Standalone.cpp.o
+[ 93%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_Unity.cpp.o
+[ 94%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST2.cpp.o
+[ 95%] Building CXX object CMakeFiles/PhasePaw_Standalone.dir/_deps/juce-src/modules/juce_audio_plugin_client/juce_audio_plugin_client_VST3.cpp.o
+In file included from /home/runner/work/phasepaw/phasepaw/src/Processor.h:4,
+                 from /home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:3:
+/home/runner/work/phasepaw/phasepaw/src/Live.h: In function ‘bool pp::same(const Set&, const Set&)’:
+/home/runner/work/phasepaw/phasepaw/src/Live.h:14:148: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   14 | inline bool same(const Set& a, const Set& b) { return a.full == b.full && a.deep == b.deep && a.s.on == b.s.on && a.s.pol == b.s.pol && a.s.rotDeg == b.s.rotDeg && a.s.timeMs == b.s.timeMs && a.s.bandDeg == b.s.bandDeg && a.s.lo == b.s.lo && a.s.hi == b.s.hi; }
+      |                                                                                                                                         ~~~~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Live.h:14:176: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   14 | inline bool same(const Set& a, const Set& b) { return a.full == b.full && a.deep == b.deep && a.s.on == b.s.on && a.s.pol == b.s.pol && a.s.rotDeg == b.s.rotDeg && a.s.timeMs == b.s.timeMs && a.s.bandDeg == b.s.bandDeg && a.s.lo == b.s.lo && a.s.hi == b.s.hi; }
+      |                                                                                                                                                                     ~~~~~~~~~~~^~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Live.h:14:230: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   14 | inline bool same(const Set& a, const Set& b) { return a.full == b.full && a.deep == b.deep && a.s.on == b.s.on && a.s.pol == b.s.pol && a.s.rotDeg == b.s.rotDeg && a.s.timeMs == b.s.timeMs && a.s.bandDeg == b.s.bandDeg && a.s.lo == b.s.lo && a.s.hi == b.s.hi; }
+      |                                                                                                                                                                                                                               ~~~~~~~^~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Live.h:14:250: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   14 | inline bool same(const Set& a, const Set& b) { return a.full == b.full && a.deep == b.deep && a.s.on == b.s.on && a.s.pol == b.s.pol && a.s.rotDeg == b.s.rotDeg && a.s.timeMs == b.s.timeMs && a.s.bandDeg == b.s.bandDeg && a.s.lo == b.s.lo && a.s.hi == b.s.hi; }
+      |                                                                                                                                                                                                                                                   ~~~~~~~^~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Live.h: In member function ‘double pp::Listener::note(const phasepaw::Settings&) const’:
+/home/runner/work/phasepaw/phasepaw/src/Live.h:136:475: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  136 |     double note(const Settings& s) const { double best = 0; int at = 0; auto mg = [&](int k) { double e = 0; if (! segs.empty()) { const int j = int(std::lround(an->freq(k) * 2 * N / sr)); if (j < 2048) e = std::abs(segs[0].B[size_t(j)]); } return e; }; for (int k = 2; k < an->kmax; ++k) if (mask(an->freq(k), s) > .5 && mg(k) > best) { best = mg(k); at = k; } if (! at) return 0; const double a = mg(at - 1), b = mg(at), c = mg(at + 1), d = a - 2 * b + c; return (at + (d != 0 ? std::clamp(.5 * (a - c) / d, -.5, .5) : 0)) * sr / N; }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~^~~~
+/home/runner/work/phasepaw/phasepaw/src/Live.h: In member function ‘void pp::Listener::trace(pp::View&, const phasepaw::Settings&) const’:
+/home/runner/work/phasepaw/phasepaw/src/Live.h:139:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  139 |         if (segs.empty()) return; const auto& q = segs[0]; const double df = sr / (2. * N), fs = df * 4096; std::vector<CD> z(4096), y(4096); const double sc = 4096. / (2. * N); auto put = [&](std::vector<CD>& o, size_t k, CD a, CD b) { o[k] = a + CD(0, 1) * b; o[4096 - k] = std::conj(a) + CD(0, 1) * std::conj(b); };
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/Live.h:139:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  139 |         if (segs.empty()) return; const auto& q = segs[0]; const double df = sr / (2. * N), fs = df * 4096; std::vector<CD> z(4096), y(4096); const double sc = 4096. / (2. * N); auto put = [&](std::vector<CD>& o, size_t k, CD a, CD b) { o[k] = a + CD(0, 1) * b; o[4096 - k] = std::conj(a) + CD(0, 1) * std::conj(b); };
+      |                                   ^~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/src/Processor.h:5:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘juce::Font kit::Btn::softFont() const’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:51:50: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   51 |     juce::Font softFont() const { return fSemi(h == 12 ? 15.f : h, 0); }
+      |                                                ~~^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::ValueCtl::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:94:139: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   94 |     void mouseWheelMove(const juce::MouseEvent& e, const juce::MouseWheelDetails& w) override { if (isEnabled() && ! dragging && w.deltaY != 0) nudge((w.deltaY > 0 ? 1.f : -1.f) * (e.mods.isShiftDown() ? .004f : .02f)); }
+      |                                                                                                                                  ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::Dialog::paint(juce::Graphics&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:236:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |             ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:236:45: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  236 |             if (i.text.isEmpty()) continue; g.setColour(L.tx);
+      |                                             ^
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘virtual void kit::Drop::mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:291:108: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  291 |     void mouseWheelMove(const juce::MouseEvent&, const juce::MouseWheelDetails& w) override { if (w.deltaY != 0) { const int to = juce::jlimit(0, names.size() - 1, cur + (w.deltaY > 0 ? 1 : -1)); if (to != cur) at.setValueAsCompleteGesture((float) to); } }
+      |                                                                                                   ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘void kit::Presets::load(int)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:322:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:322:35: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  322 |         if (list.empty()) return; const int n = (int) list.size(); i = ((i % n) + n) % n; const auto p = list[(size_t) i];
+      |                                   ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:323:267: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+  323 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) { const auto it = p.v.find(k); const float to = it != p.v.end() ? q->getNormalisableRange().convertTo0to1(q->getNormalisableRange().snapToLegalValue(it->second)) : q->getDefaultValue(); if (q->getValue() != to) { q->beginChangeGesture(); q->setValueNotifyingHost(to); q->endChangeGesture(); } }
+      |                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:324:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:324:42: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  324 |         if (setExtra) setExtra(p.extra); setCurrent(p.name, p.user);
+      |                                          ^~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h: In member function ‘bool kit::Presets::parse(const juce::String&, P&) const’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:337:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |         ^~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Kit.h:337:340: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+  337 |         for (auto& k : ids) if (auto* q = st.getParameter(k)) if (o->hasProperty(k)) { const auto q0 = o->getProperty(k); const double x = q0; if ((q0.isDouble() || q0.isInt() || q0.isInt64()) && std::isfinite(x)) { out.v[k] = q->getNormalisableRange().snapToLegalValue(q->getNormalisableRange().getRange().clipValue((float) x)); ++n; } } return n > 0;
+      |                                                                                                                                                                                                                                                                                                                                                    ^~~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/juce_audio_processors_headless.h:145,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors/juce_audio_processors.h:64,
+                 from /home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_utils/juce_audio_utils.h:69,
+                 from /home/runner/work/phasepaw/phasepaw/src/Processor.h:2:
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h: At global scope:
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:316:18: warning: ‘virtual void juce::AudioProcessor::processBlockBypassed(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  316 |     virtual void processBlockBypassed (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.h:11:182: note:   by ‘virtual void PhaseProcessor::processBlockBypassed(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   11 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                                                                                                                      ^~~~~~~~~~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/build/_deps/juce-src/modules/juce_audio_processors_headless/processors/juce_AudioProcessor.h:292:18: warning: ‘virtual void juce::AudioProcessor::processBlock(juce::AudioBuffer<double>&, juce::MidiBuffer&)’ was hidden [-Woverloaded-virtual=]
+  292 |     virtual void processBlock (AudioBuffer<double>& buffer,
+      |                  ^~~~~~~~~~~~
+/home/runner/work/phasepaw/phasepaw/src/Processor.h:11:88: note:   by ‘virtual void PhaseProcessor::processBlock(juce::AudioBuffer<float>&, juce::MidiBuffer&)’
+   11 |     void prepareToPlay(double, int) override; void releaseResources() override {} void processBlock(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, false); } void processBlockBypassed(juce::AudioBuffer<float>& b, juce::MidiBuffer&) override { run(b, true); }
+      |                                                                                        ^~~~~~~~~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/src/Views.h:4,
+                 from /home/runner/work/phasepaw/phasepaw/src/Editor.h:2,
+                 from /home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:4:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h: In constructor ‘kit::Shell::Shell(kit::Product, kit::Presets&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:24:9: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |         ^~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:24:112: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   24 |         for (auto* b : { &prev, &name, &next, &save, &guide, &settings, &about, &zoom }) addAndMakeVisible(b); if (prod.wide) for (auto* b : { &ren, &del, &exp, &imp }) addAndMakeVisible(b); else addAndMakeVisible(more); name.h = 14; name.screen = true; if (prod.soft) { prev.text = next.text = {}; prev.sign = -1; next.sign = 1; name.h = 15; zoom.h = 14; for (auto* b : { &prev, &next, &save, &more, &ren, &del, &exp, &imp, &guide, &settings, &about, &zoom }) b->flat = true; about.text = "About"; }
+      |                                                                                                                ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h: In member function ‘virtual void kit::Shell::paint(juce::Graphics&)’:
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:45:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |             ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:45:119: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   45 |             if (logo) logo->drawWithin(g, { cheek + 12.f, up + 9.5f, 40, 37 }, juce::RectanglePlacement::centred, 1); const auto nf = fBold(23, .013f); const auto a = prod.pinkFrom ? prod.name.substring(0, prod.pinkFrom) : prod.name, b = prod.pinkFrom ? prod.name.substring(prod.pinkFrom) : String(); const int wa = juce::GlyphArrangement::getStringWidthInt(nf, a), wb = juce::GlyphArrangement::getStringWidthInt(nf, b), ny = (int) up + 5;
+      |                                                                                                                       ^~~~~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:48:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |         ^~
+/home/runner/work/phasepaw/phasepaw/src/kit/Shell.h:48:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   48 |         if (logo) logo->drawWithin(g, { cheek + 8.f, 4, 36, 36 }, juce::RectanglePlacement::centred, 1); const int nw = juce::GlyphArrangement::getStringWidthInt(fBold(20, .06f), prod.name.toUpperCase()); if (prod.gradient.size() == 3) { juce::ColourGradient gr(prod.gradient[0], cheek + 51.f, 0, prod.gradient[2], cheek + 51.f + (float) nw, 0, false); gr.addColour(.55, prod.gradient[1]); g.setGradientFill(gr); } else g.setColour(L.ttl);
+      |                                                                                                          ^~~~~
+In file included from /home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:5:
+/home/runner/work/phasepaw/phasepaw/tests/kit_tour.h: In lambda function:
+/home/runner/work/phasepaw/phasepaw/tests/kit_tour.h:13:13: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |             ^~
+/home/runner/work/phasepaw/phasepaw/tests/kit_tour.h:13:86: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   13 |             if (! k->isVisible() || dynamic_cast<juce::TooltipWindow*>(k)) continue; auto* t = dynamic_cast<juce::TooltipClient*>(k); const auto tip = t ? t->getTooltip() : String(); auto title = k->getTitle(); if (title.isEmpty()) if (auto* nm = dynamic_cast<Tipped*>(k)) title = nm->getName(); const bool seg = dynamic_cast<Seg*>(k) != nullptr;
+      |                                                                                      ^~~~
+In file included from /home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:6:
+/home/runner/work/phasepaw/phasepaw/tests/demos.h: In function ‘Vec genNotes(double, double, const std::vector<Note>&, int)’:
+/home/runner/work/phasepaw/phasepaw/tests/demos.h:44:72: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   44 |             const double e = noteEnv(lt, nt.len, 0.003, nt.rel); if (e == 0) continue;
+      |                                                                      ~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp: In member function ‘virtual void Test::timerCallback()’:
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:22:430: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   22 |         auto& body = ed->window(); const int s = step++; body.refresh(); if (s == 1) shot("empty"); if (s == 2) { check(! p.autoAlign(), "Auto Align before any sound does nothing"); keyOn = false; play(1); } if (s == 4) shot("no-kick"); if (s == 5) { keyOn = true; play(7); } if (s == 7) { shot("before"); check(body.feed.v.data && body.feed.v.corr < 0, "line-up before: " + String(body.feed.v.corr, 2)); play(3); check(wrong(1) == 0, "nothing set: bit for bit the same bass"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:24:375: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |         if (s == 13) { auto* b = dynamic_cast<BandView*>(find(ed.get(), "By frequency")); const juce::Point<float> a { 210, 60 }, c { 210, 30 }; b->mouseDown(ev(*b, a, a)); b->mouseDrag(ev(*b, c, a)); b->mouseUp(ev(*b, c, a)); check(get("b4") > 0 || get("b5") > 0, "dragging a bar turns that band"); settle(); } if (s == 15) { shot("band"); click("Reset"); check(get("rot") == 0 && get("flip") == 0 && get("b4") == 0 && get("b5") == 0, "Reset clears everything"); click("Full band"); } if (s == 17) { shot("full"); click("Full band"); click("Best rotation"); }
+      |                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:24:395: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |         if (s == 13) { auto* b = dynamic_cast<BandView*>(find(ed.get(), "By frequency")); const juce::Point<float> a { 210, 60 }, c { 210, 30 }; b->mouseDown(ev(*b, a, a)); b->mouseDrag(ev(*b, c, a)); b->mouseUp(ev(*b, c, a)); check(get("b4") > 0 || get("b5") > 0, "dragging a bar turns that band"); settle(); } if (s == 15) { shot("band"); click("Reset"); check(get("rot") == 0 && get("flip") == 0 && get("b4") == 0 && get("b5") == 0, "Reset clears everything"); click("Full band"); } if (s == 17) { shot("full"); click("Full band"); click("Best rotation"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                               ~~~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:24:413: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |         if (s == 13) { auto* b = dynamic_cast<BandView*>(find(ed.get(), "By frequency")); const juce::Point<float> a { 210, 60 }, c { 210, 30 }; b->mouseDown(ev(*b, a, a)); b->mouseDrag(ev(*b, c, a)); b->mouseUp(ev(*b, c, a)); check(get("b4") > 0 || get("b5") > 0, "dragging a bar turns that band"); settle(); } if (s == 15) { shot("band"); click("Reset"); check(get("rot") == 0 && get("flip") == 0 && get("b4") == 0 && get("b5") == 0, "Reset clears everything"); click("Full band"); } if (s == 17) { shot("full"); click("Full band"); click("Best rotation"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:24:431: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   24 |         if (s == 13) { auto* b = dynamic_cast<BandView*>(find(ed.get(), "By frequency")); const juce::Point<float> a { 210, 60 }, c { 210, 30 }; b->mouseDown(ev(*b, a, a)); b->mouseDrag(ev(*b, c, a)); b->mouseUp(ev(*b, c, a)); check(get("b4") > 0 || get("b5") > 0, "dragging a bar turns that band"); settle(); } if (s == 15) { shot("band"); click("Reset"); check(get("rot") == 0 && get("flip") == 0 && get("b4") == 0 && get("b5") == 0, "Reset clears everything"); click("Full band"); } if (s == 17) { shot("full"); click("Full band"); click("Best rotation"); }
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:25:165: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   25 |         if (s == 19) { check(get("rot") > 0, "Best rotation: " + String(get("rot"), 0)); click("Reset"); click("Flip polarity"); settle(); play(2); check(wrong(-1) == 0, "Flip polarity is exact"); click("Flip polarity"); set("time", 5); settle(); play(2); check(wrong(1, 240) == 0, "Time shift +5 ms is exact"); click("Fixer on"); settle(); play(2); check(wrong(1) == 0, "Fixer off is the untouched sound"); click("Fixer on"); click("Reset"); }
+      |                                                                                                                                                           ~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:25:277: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   25 |         if (s == 19) { check(get("rot") > 0, "Best rotation: " + String(get("rot"), 0)); click("Reset"); click("Flip polarity"); settle(); play(2); check(wrong(-1) == 0, "Flip polarity is exact"); click("Flip polarity"); set("time", 5); settle(); play(2); check(wrong(1, 240) == 0, "Time shift +5 ms is exact"); click("Fixer on"); settle(); play(2); check(wrong(1) == 0, "Fixer off is the untouched sound"); click("Fixer on"); click("Reset"); }
+      |                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:25:366: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   25 |         if (s == 19) { check(get("rot") > 0, "Best rotation: " + String(get("rot"), 0)); click("Reset"); click("Flip polarity"); settle(); play(2); check(wrong(-1) == 0, "Flip polarity is exact"); click("Flip polarity"); set("time", 5); settle(); play(2); check(wrong(1, 240) == 0, "Time shift +5 ms is exact"); click("Fixer on"); settle(); play(2); check(wrong(1) == 0, "Fixer off is the untouched sound"); click("Fixer on"); click("Reset"); }
+      |                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~^~~~
+/home/runner/work/phasepaw/phasepaw/tests/window_test.cpp:31:529: warning: comparing floating-point with ‘==’ or ‘!=’ is unsafe [-Wfloat-equal]
+   31 |             for (int i = 0; i < (int) p.presets.all().size(); ++i) { p.presets.load(i); play(.1); check(p.presets.index() == i && ! p.presets.modified(), "preset " + p.presets.current()); } p.presets.load(0); set("rot", 77); set("b3", 33); check(p.presets.save("Test one") && ! p.presets.modified(), "own preset saved"); juce::MemoryBlock m; p.getStateInformation(m); PhaseProcessor two; two.setStateInformation(m.getData(), (int) m.getSize()); bool same = true; for (auto& k : PhaseProcessor::keys()) same = same && two.get(k) == p.get(k); check(same, "a saved project comes back the same"); two.setStateInformation("rubbish", 7); check(! p.presets.importText("nonsense") && p.presets.importText(p.presets.text("x")), "import takes good text and refuses bad"); for (auto& f : p.presets.dir().findChildFiles(juce::File::findFiles, false, "*.json")) f.deleteFile(); p.presets.rescan(); p.presets.load(0);
+      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~^~~~~~~~~~~
+[ 97%] Linking CXX executable PhasePaw_artefacts/Release/Standalone/PhasePaw
+[ 97%] Built target PhasePaw_Standalone
+[ 98%] Linking CXX executable window_test_artefacts/Release/window_test
+[ 98%] Built target window_test
+[100%] Linking CXX shared module PhasePaw_artefacts/Release/VST3/PhasePaw.vst3/Contents/x86_64-linux/PhasePaw.so
+removing moduleinfo.json
+creating /home/runner/work/phasepaw/phasepaw/build/PhasePaw_artefacts/Release/VST3/PhasePaw.vst3/Contents/Resources/moduleinfo.json
+[100%] Built target PhasePaw_VST3
+ok:   delay reported to the host: 3040 samples
+ok:   Auto Align before any sound does nothing
+ok:   line-up before: -0.53
+ok:   nothing set: bit for bit the same bass
+ok:   button Auto Align
+ok:   aligned: flip 1, rotation 28, shift 0.00
+ok:   the real sound: low end of kick plus bass +3.4 dB louder after the fix
+ok:   line-up after: 0.60 of 0.61
+ok:   dragging a bar turns that band
+ok:   button Reset
+ok:   Reset clears everything
+ok:   button Full band
+ok:   button Full band
+ok:   button Best rotation
+ok:   Best rotation: 208
+ok:   button Reset
+ok:   button Flip polarity
+ok:   Flip polarity is exact
+ok:   button Flip polarity
+ok:   Time shift +5 ms is exact
+ok:   button Fixer on
+ok:   Fixer off is the untouched sound
+ok:   button Fixer on
+ok:   button Reset
+ok:   button Per band fix
+ok:   Per band fix reports 17376 samples
+ok:   button Per band fix
+ok:   and back
+ok:   button Reset
+ok:   button This track
+ok:   this track: kick
+ok:   button Auto Align
+ok:   on the kick track: +3.5 dB louder
+ok:   button This track
+ok:   button Reset
+ok:   button Mono
+ok:   Mono plays kick and bass together
+ok:   button Low end
+ok:   button Mono
+ok:   button Low end
+ok:   button Guide
+ok:   button Close
+ok:   button About & Support
+ok:   button Close
+ok:   preset Init (no change)
+ok:   preset Flip polarity
+ok:   preset Sub tight 20 to 150
+ok:   preset Low mids 20 to 300
+ok:   preset Full band
+ok:   own preset saved
+ok:   a saved project comes back the same
+ok:   import takes good text and refuses bad
+ok:   runs in mono
+ok:   mono sound comes out
+info: one full picture takes 17.3165 ms
+all passed
